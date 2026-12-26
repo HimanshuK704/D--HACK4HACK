@@ -26,15 +26,29 @@ app.add_middleware(
 )
 
 
+_CACHE = {}
+
+
+def _load_parquet(name):
+    if name in _CACHE:
+        return _CACHE[name]
+    path = DATA_DIR / name
+    if path.exists():
+        df = pd.read_parquet(path)
+        _CACHE[name] = df
+        return df
+    raise FileNotFoundError(name)
+
+
 def _load_or_clean():
-    """Load processed parquet if available, else clean from raw CSVs."""
+    """Load processed parquet (cached) if available, else clean from raw CSVs."""
     try:
-        orders = pd.read_parquet(DATA_DIR / "clean_orders.parquet")
-        customers = pd.read_parquet(DATA_DIR / "clean_customers.parquet")
-        refunds = pd.read_parquet(DATA_DIR / "clean_refunds.parquet")
-        stores = pd.read_parquet(DATA_DIR / "stores.parquet")
-        marketing = pd.read_parquet(DATA_DIR / "marketing.parquet")
-        sessions = pd.read_parquet(DATA_DIR / "sessions.parquet")
+        orders = _load_parquet("clean_orders.parquet")
+        customers = _load_parquet("clean_customers.parquet")
+        refunds = _load_parquet("clean_refunds.parquet")
+        stores = _load_parquet("stores.parquet")
+        marketing = _load_parquet("marketing.parquet")
+        sessions = _load_parquet("sessions.parquet")
         return orders, customers, refunds, stores, marketing, sessions
     except Exception:
         orders_raw, customers_raw, refunds_raw, stores_raw, marketing_raw, sessions_raw = load_raw()
@@ -55,17 +69,8 @@ def health():
 
 @app.get("/api/gmv")
 def gmv():
-    orders, *_ = _load_or_clean()
-    orders = orders.copy()
-    orders["order_ts_ist"] = pd.to_datetime(orders["order_ts_ist"])
-    orders["month"] = orders["order_ts_ist"].dt.to_period("M").astype(str)
-    monthly = orders.groupby("month").agg(
-        gmv=("gmv", "sum"),
-        discount=("discount", "sum"),
-        delivery_fee=("delivery_fee", "sum"),
-        orders=("order_id", "count"),
-    ).reset_index()
-    return {"data": monthly.to_dict(orient="records")}
+    import json
+    return json.load(open(DATA_DIR.parent / "api" / "gmv.json"))
 
 
 @app.get("/api/answers")
@@ -92,14 +97,14 @@ def answers():
 
 @app.get("/api/stores")
 def stores():
-    *_, stores, __, ___ = _load_or_clean()
-    return {"data": stores.to_dict(orient="records")}
+    import json
+    return json.load(open(DATA_DIR.parent / "api" / "stores.json"))
 
 
 @app.get("/api/marketing")
 def marketing():
-    *_, marketing, __ = _load_or_clean()
-    return {"data": marketing.to_dict(orient="records")}
+    import json
+    return json.load(open(DATA_DIR.parent / "api" / "marketing.json"))
 
 
 if __name__ == "__main__":
