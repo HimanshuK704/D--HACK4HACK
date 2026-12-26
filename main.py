@@ -1,6 +1,7 @@
 """Kirana10 Analytics API — FastAPI backend for Render deployment."""
 import json
 import os
+import traceback
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -30,6 +31,30 @@ def health():
     return {"status": "healthy"}
 
 
+@app.get("/debug")
+def debug():
+    info = {
+        "cwd": str(Path.cwd()),
+        "root": str(ROOT),
+        "api_dir": str(API_DIR),
+        "api_dir_exists": API_DIR.exists(),
+        "root_files": [p.name for p in ROOT.iterdir()] if ROOT.exists() else None,
+        "api_files": [p.name for p in API_DIR.iterdir()] if API_DIR.exists() else None,
+    }
+    return info
+
+
+def _load(name):
+    p = API_DIR / name
+    try:
+        if not p.exists():
+            return {"error": "file not found", "path": str(p), "root": str(ROOT)}
+        with open(p) as f:
+            return json.load(f)
+    except Exception as e:
+        return {"error": str(e), "traceback": traceback.format_exc(), "path": str(p)}
+
+
 @app.get("/api/answers")
 def answers():
     return {
@@ -53,23 +78,17 @@ def answers():
 
 @app.get("/api/gmv")
 def gmv():
-    p = API_DIR / "gmv.json"
-    if not p.exists():
-        return {"error": "file not found", "path": str(p), "cwd": str(Path.cwd()), "root": str(ROOT), "files": [str(x) for x in ROOT.iterdir()]}
-    with open(p) as f:
-        return json.load(f)
+    return _load("gmv.json")
 
 
 @app.get("/api/stores")
 def stores():
-    with open(API_DIR / "stores.json") as f:
-        return json.load(f)
+    return _load("stores.json")
 
 
 @app.get("/api/marketing")
 def marketing():
-    with open(API_DIR / "marketing.json") as f:
-        return json.load(f)
+    return _load("marketing.json")
 
 
 if __name__ == "__main__":
