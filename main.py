@@ -70,7 +70,11 @@ def health():
 @app.get("/api/gmv")
 def gmv():
     import json
-    return json.load(open(DATA_DIR.parent / "api" / "gmv.json"))
+    p = DATA_DIR.parent / "api" / "gmv.json"
+    try:
+        return json.load(open(p))
+    except Exception as e:
+        return {"error": str(e), "path": str(p), "exists": p.exists()}
 
 
 @app.get("/api/answers")
@@ -98,13 +102,21 @@ def answers():
 @app.get("/api/stores")
 def stores():
     import json
-    return json.load(open(DATA_DIR.parent / "api" / "stores.json"))
+    p = DATA_DIR.parent / "api" / "stores.json"
+    try:
+        return json.load(open(p))
+    except Exception as e:
+        return {"error": str(e), "path": str(p), "exists": p.exists()}
 
 
 @app.get("/api/marketing")
 def marketing():
     import json
-    return json.load(open(DATA_DIR.parent / "api" / "marketing.json"))
+    p = DATA_DIR.parent / "api" / "marketing.json"
+    try:
+        return json.load(open(p))
+    except Exception as e:
+        return {"error": str(e), "path": str(p), "exists": p.exists()}
 
 
 if __name__ == "__main__":
