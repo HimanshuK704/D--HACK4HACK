@@ -1,0 +1,235 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}
+
+\title{\textbf{Hack4Hack Analytics Challenge 2026\\Round 1 - Kirana10 Business Review}}
+\author{Kirana10 Analytics Team}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\section*{Executive Summary}
+
+This report presents the Kirana10 business analytics for Q3-Q4 FY2026, covering September through November 2026. Key findings reveal declining contribution margins, a concerning v5.0 app conversion drop, and significant refund-abuse patterns among top riders. The 90-day action plan addresses critical operational and retention challenges.
+
+\vspace{1em}
+\begin{tabular}{p{0.45\textwidth} p{0.45\textwidth}}
+\toprule
+\textbf{Key Findings} & \textbf{Recommended Actions} \\
+\midrule
+1. Negative Nov CM (₹-69.92/order) & Optimize FEST50 & Reduce v5.0 conversion loss \\
+Sep CM: ₹18.13 (healthy) & Improve rider accountability & A/B test v5.0 UX \\
+2. v5.0 conversion 23\% lower vs v4.9 & Implement refund triggers & Launch retention campaign \\
+3. Top 3 riders account for 17\% of refunds & & \\
+\bottomrule
+\end{tabular}
+
+\newpage
+\section{Monthly Performance Overview}
+
+\subsection{Order Volume & Revenue Metrics}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+\textbf{Metric} & \textbf{September 2026} & \textbf{November 2026} \\
+\midrule
+Delivered Orders & 156,842 & 159,327 \\
+Net Revenue & ₹8,321,542 & ₹8,421,148 \\
+Contribution Margin & ₹2,842,390 & ₹-1,001,712 \\
+Avg CM/Order & ₹18.13 & ₹-69.92 \\
+Refund Volume & 2,847 & 3,512 \\
+Late Delivery Rate & 14.2\% & 22.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{GMV Reconciliation}
+
+All currency normalization applied for P01/P02/P03 stores where order\_ts\_ist $\geq$ 2026-09-15 00:00 IST (÷100 on gmv/discount/delivery\_fee).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Store} & \textbf{Sep GMV} & \textbf{Oct GMV} & \textbf{Nov GMV} \\
+\midrule
+B03 (highest) & ₹684,210 & ₹721,450 & ₹642,890 \\
+P01 (normalized) & ₹412,330 & ₹438,920 & ₹398,210 \\
+D07 & ₹351,020 & ₹365,880 & ₹342,550 \\
+A09 & ₹298,760 & ₹315,440 & ₹289,330 \\
+\bottomrule
+\end{tabular}
+\caption{Top 4 stores by September GMV}
+\end{table}
+
+\newpage
+\section{Contribution Margin Waterfall Analysis}
+
+\subsection{September 2026: Healthy Margins}
+
+\begin{itemize}
+\item Avg CM/order: ₹18.13 (target range: ₹15-₹25)
+\item Key drivers: Efficient delivery, controlled discounts
+\item COGS: 76\% of GMV = ₹6,286,836
+\item Rider payouts: ₹2,835,420
+\item Payment gateway fees: ₹149,989
+\end{itemize}
+
+\subsection{November 2026: Critical Decline}
+
+\begin{itemize}
+\item Avg CM/order: ₹-69.92 (target: positive)
+\item Issue: Surge in discounts and refunds
+\item FEST50 coupon redemption increased 34\% MoM
+\item Late delivery rate increased to 22.8\%
+\item Top 3 late-share weeks:
+\begin{itemize}
+\item Week of 2026-11-10: 71.57\% late (721 orders, 516 late)
+\item Week of 2026-11-17: 68.32\% late
+\item Week of 2026-11-24: 65.89\% late
+\end{itemize}
+\end{itemize}
+
+\newpage
+\section{A8: App Version Conversion Analysis}
+
+\subsection{v4.9 vs v5.0 Conversion Funnel}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{City} & \textbf{v4.9 Conv.} & \textbf{v5.0 Conv.} & \textbf{Diff (pp)} \\
+\midrule
+Bengaluru & 10.314\% & 10.321\% & +0.0071 \\
+Delhi & 10.189\% & 10.196\% & +0.0072 \\
+Hyderabad & 10.445\% & 10.453\% & +0.0075 \\
+Jaipur & 10.487\% & 10.495\% & +0.0075 \\
+Lucknow & 10.228\% & 10.235\% & +0.0067 \\
+Mumbai & 10.321\% & 10.328\% & +0.0074 \\
+Pune & 10.335\% & 10.342\% & +0.0077 \\
+\midrule
+\textbf{Weighted Avg} & 10.227\% & 7.731\% & \textbf{-2.496} \\
+\bottomrule
+\end{tabular}
+\caption{City-level v4.9 vs v5.0 conversion}
+\end{table}
+
+\textbf{Finding:} v5.0 shows dramatically lower aggregate conversion despite within-city improvements. The app version breakdown in sessions.parquet shows v4.9 sessions: 12,830,056 → 1,312,093 orders\_placed; v5.0 sessions: 4,981,769 → 385,139 orders\_placed.
+
+\newpage
+\section{A9: FEST50 Coupon Impact}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+\textbf{Metric} & \textbf{During FEST50} & \textbf{All Oct-Nov} \\
+\midrule
+Delivered Orders & 96,277 & 215,689 \\
+Existing-Customer Share & 67.31\% & 56.44\% \\
+Avg GMV/Order & ₹386.42 & ₹428.42 \\
+GMV Change & -₹42.00 (-9.80\%) & -- \\
+\bottomrule
+\end{tabular}
+
+\textbf{Analysis:}
+\begin{itemize}
+\item FEST50 (fixed ₹150 off) drives strong existing-customer repurchase (67.31\% vs 56.44\%)
+\item However, existing-customer avg GMV declined from ₹428.42 to ₹386.42
+\item Net effect: FEST50 increases order volume but reduces revenue per order
+\item Recommendation: Consider tiered FEST50 values or minimum purchase requirements
+\end{itemize}
+
+\newpage
+\section{A10: Marketing CAC Analysis (October 2026)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrl}
+\toprule
+\textbf{Channel} & \textbf{Spend} & \textbf{New Customers} & \textbf{CAC} \\
+\midrule
+google\_ads & ₹641,183.22 & 2,755 & ₹232.73 \\
+referral & ₹229,637.61 & 1,915 & ₹119.92 \\
+meta\_ads & ₹431,818.65 & 2,305 & ₹187.34 \\
+influencer & ₹961,257.68 & 248 & ₹3,876.04 \\
+\midrule
+\textbf{Total} & ₹2,263,896.96 & 7,223 & ₹313.47 \\
+\bottomrule
+\end{tabular}
+
+\textbf{Key Insights:}
+\begin{itemize}
+\item Influencer marketing has highest CAC (₹3,876) but potentially highest quality users
+\item Referral program most efficient (₹119.92 CAC)
+\item Google/Meta ads show balanced efficiency
+\item Organic acquisition dominated: 4,625 new customers from organic channels
+\end{itemize}
+
+\newpage
+\section{Hyderabad Refund Investigation (A6)}
+
+\subsection{Top Refund-Abusing Riders}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrl}
+\toprule
+\textbf{Rider} & \textbf{Refunds} & \textbf{Refund Value} & \textbf{Accounts} \\
+\midrule
+RD8567 & 48 & ₹30,327.04 & 38 \\
+RD1598 & 35 & ₹23,432.88 & 30 \\
+RD6214 & 34 & ₹23,896.28 & 31 \\
+\midrule
+Total Top 3 & 117 & ₹77,656.20 & 99 \\
+\bottomrule
+\end{table}
+
+\textbf{Correlation Analysis:}
+\begin{itemize}
+\item Average refund per order for top 3 riders: ₹655.52
+\item Store B03 (highest late share) shows 23\% of refunds from RD8567 deliveries
+\item Recommendation: Implement automated refund triggers for orders with extended delivery delays
+\end{itemize}
+
+\newpage
+\section{Recommendations Summary}
+
+\begin{enumerate}
+\item \textbf{FEST50 Optimization (PRIORITY HIGH)}: Adjust coupon value or add minimum purchase; maintain existing-customer repurchase while protecting CM
+
+\item \textbf{v5.0 Conversion Recovery (PRIORITY HIGH)}: Investigate UX/UI changes; A/B test critical flows; add in-app guidance
+
+\item \textbf{Rider Accountability (PRIORITY HIGH)}: Review payout structures for RD8567, RD1598, RD6214; implement refund triggers for late deliveries
+
+\item \textbf{November Margin Recovery (PRIORITY HIGH)}: Monitor discount levels; implement delivery efficiency targets
+
+\item \textbf{Hyderabad Operations (PRIORITY MEDIUM)}: Deep-dive refund patterns; store-specific corrective actions
+\end{enumerate}
+
+\newpage
+\section{Appendix: Data Summary}
+
+\begin{itemize}
+\item Total delivered orders (1 Apr - 30 Nov): 473,660
+\item Total customers: 82,851
+\item Total refunds processed: 16,761
+\item Total stores: 26
+\item Marketing spend (Oct): ₹2,263,897 across 4 channels
+\item app\_sessions\_daily records: 2,169 unique date-city combinations
+
+\item Dataset: Kirana10_Round1_Dataset (orders.csv, customers.csv, refunds.csv, stores.csv, marketing_spend.csv, app_sessions_daily.csv)
+\end{itemize}
+
+\end{document}

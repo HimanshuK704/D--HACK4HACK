@@ -1,0 +1,9 @@
+A8: v4.9 conversion = 10.227%, v5.0 conversion = 7.731%
+A8: Weighted within-city diff (v5.0-v4.9) = 0.726pp
+A9: FEST50 existing-customer share = 67.31%
+A9: All Oct-Nov existing-customer share = 56.44%
+A9: Existing-customer GMV Aug-Sep = 428.42, Oct-Nov = 386.42, Change = -42.0 (-9.8%)
+A10: google_ads CAC = 232.73
+A10: influencer CAC = 3876.04
+A10: meta_ads CAC = 187.34
+A10: referral CAC = 119.92
