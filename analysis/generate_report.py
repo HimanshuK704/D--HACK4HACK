@@ -3,18 +3,25 @@ from reportlab.lib.pagesizes import letter
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+DEJAVU = "C:/Windows/Fonts/DejaVuSans.ttf"
+DEJAVU_B = "C:/Windows/Fonts/DejaVuSans-Bold.ttf"
+pdfmetrics.registerFont(TTFont("DejaVu", DEJAVU))
+pdfmetrics.registerFont(TTFont("DejaVu-Bold", DEJAVU_B))
 
 def generate_pdf():
     pdf_path = "D:/HACK4HACK/answers/board_report.pdf"
     doc = SimpleDocTemplate(pdf_path, pagesize=letter, rightMargin=36, leftMargin=36, topMargin=36, bottomMargin=36)
     styles = getSampleStyleSheet()
 
-    title_style = ParagraphStyle('TitleStyle', parent=styles['Heading1'], fontSize=16, leading=20, textColor=colors.HexColor('#1a365d'), spaceAfter=10)
-    subtitle_style = ParagraphStyle('SubTitleStyle', parent=styles['Heading2'], fontSize=12, leading=16, textColor=colors.HexColor('#2b6cb0'), spaceAfter=10)
-    h2_style = ParagraphStyle('H2Style', parent=styles['Heading2'], fontSize=12, leading=16, textColor=colors.HexColor('#2d3748'), spaceBefore=10, spaceAfter=6)
-    body_style = ParagraphStyle('BodyStyle', parent=styles['Normal'], fontSize=9, leading=12, textColor=colors.HexColor('#2d3748'), spaceAfter=6)
-    table_cell = ParagraphStyle('TableCell', parent=styles['Normal'], fontSize=8, leading=10, textColor=colors.HexColor('#1a202c'))
-    table_header = ParagraphStyle('TableHeader', parent=styles['Normal'], fontSize=8, leading=10, fontName="Helvetica-Bold", textColor=colors.white)
+    title_style = ParagraphStyle('TitleStyle', parent=styles['Heading1'], fontSize=16, leading=20, fontName="DejaVu-Bold", textColor=colors.HexColor('#1a365d'), spaceAfter=10)
+    subtitle_style = ParagraphStyle('SubTitleStyle', parent=styles['Heading2'], fontSize=12, leading=16, fontName="DejaVu-Bold", textColor=colors.HexColor('#2b6cb0'), spaceAfter=10)
+    h2_style = ParagraphStyle('H2Style', parent=styles['Heading2'], fontSize=12, leading=16, fontName="DejaVu-Bold", textColor=colors.HexColor('#2d3748'), spaceBefore=10, spaceAfter=6)
+    body_style = ParagraphStyle('BodyStyle', parent=styles['Normal'], fontSize=9, leading=12, fontName="DejaVu", textColor=colors.HexColor('#2d3748'), spaceAfter=6)
+    table_cell = ParagraphStyle('TableCell', parent=styles['Normal'], fontSize=8, leading=10, fontName="DejaVu", textColor=colors.HexColor('#1a202c'))
+    table_header = ParagraphStyle('TableHeader', parent=styles['Normal'], fontSize=8, leading=10, fontName="DejaVu-Bold", textColor=colors.white)
 
     story = []
 
